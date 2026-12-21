@@ -1,0 +1,9 @@
+# Never uploaded with a source deploy (tools/deploy.sh). node_modules and dist are left out by Amplify already.
+.secrets/
+amplify.local.json
+.env*
+test/shots/
+# contest paperwork stays private in ai-gigs
+SUBMIT.md
+VIDEO.md
+ARTICLE.md
