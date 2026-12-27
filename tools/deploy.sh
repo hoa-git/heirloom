@@ -85,6 +85,8 @@ code="$(curl -s -o /dev/null -w '%{http_code}' "$APP_URL/s/00000000-0000-0000-00
 if [ -z "${SKIP_TESTS:-}" ]; then
   say "row level security, as real users through the Data API"
   npm run test:rls
+  say "sample box, signed out, in Chrome against $APP_URL"
+  npm run test:demo -- "$APP_URL"
   say "end to end in Chrome against $APP_URL"
   node test/e2e.mjs "$APP_URL"
 fi

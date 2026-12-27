@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "test:rls": "node --test test/rls.test.mjs",
     "test:e2e": "node test/e2e.mjs",
-    "test": "npm run test:rls && npm run test:e2e",
+    "test:demo": "node test/demo.mjs",
+    "test": "npm run test:rls && npm run test:demo && npm run test:e2e",
     "demo:seed": "node demo/seed.mjs",
     "demo:shots": "node test/demo-shots.mjs"
   },

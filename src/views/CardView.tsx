@@ -3,6 +3,7 @@ import { backend, errText, type Card, type Member, type Memory } from '../backen
 import { navigate } from '../router'
 import { Link } from '../Link'
 import type { SessionUser } from '../session'
+import { CardPhoto } from './CardPhoto'
 import { RecipeText } from './RecipeText'
 import { Notice } from './Notice'
 
@@ -10,7 +11,6 @@ export function CardView({ boxId, cardId, user }: { boxId: string; cardId: strin
   const [card, setCard] = useState<Card | null | undefined>(undefined)
   const [memories, setMemories] = useState<Memory[]>([])
   const [me, setMe] = useState<Member | null>(null)
-  const [side, setSide] = useState<'front' | 'back'>('front')
   const [note, setNote] = useState('')
   const [err, setErr] = useState('')
   const [copied, setCopied] = useState(false)
@@ -63,20 +63,11 @@ export function CardView({ boxId, cardId, user }: { boxId: string; cardId: strin
     navigate(`/box/${boxId}`)
   }
 
-  const shown = side === 'back' && card.photo_back ? card.photo_back : card.photo
   return (
     <article className="card-view">
       <p className="eyebrow"><Link to={`/box/${boxId}`}>Back to the box</Link></p>
       <div className="card-view-grid">
-        <div className="card-photo">
-          {shown ? <img src={shown} alt={`${card.title}, handwritten${card.written_by ? ` by ${card.written_by}` : ''}`} /> : <div className="no-photo big" aria-hidden>❦</div>}
-          {card.photo_back && (
-            <div className="side-tabs" role="tablist">
-              <button role="tab" aria-selected={side === 'front'} onClick={() => setSide('front')}>Front</button>
-              <button role="tab" aria-selected={side === 'back'} onClick={() => setSide('back')}>Back</button>
-            </div>
-          )}
-        </div>
+        <CardPhoto card={card} />
         <div>
           <RecipeText card={card} />
           <div className="card-actions">

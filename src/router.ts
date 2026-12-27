@@ -27,6 +27,7 @@ export type Route =
   | { name: 'editCard'; boxId: string; cardId: string }
   | { name: 'shared'; token: string }
   | { name: 'join'; code: string }
+  | { name: 'demo'; page?: string }
   | { name: 'notFound' }
 
 const UUID = '[0-9a-f-]{36}'
@@ -34,6 +35,7 @@ export function match(path: string): Route {
   let m: RegExpMatchArray | null
   if (path === '/' || path === '') return { name: 'home' }
   if ((m = path.match(new RegExp(`^/s/(${UUID})$`)))) return { name: 'shared', token: m[1] }
+  if ((m = path.match(/^\/demo(?:\/([a-z-]+))?\/?$/))) return { name: 'demo', page: m[1] }
   if ((m = path.match(/^\/join\/([A-Za-z0-9]{4,12})$/))) return { name: 'join', code: m[1] }
   if ((m = path.match(new RegExp(`^/box/(${UUID})$`)))) return { name: 'box', boxId: m[1] }
   if ((m = path.match(new RegExp(`^/box/(${UUID})/print$`)))) return { name: 'print', boxId: m[1] }

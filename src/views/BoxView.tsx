@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react'
-import { backend, CARD_LIST_COLUMNS, errText, type Box, type Card, type Member } from '../backend'
+import { backend, CARD_LIST_COLUMNS, errText, type Box, type Member } from '../backend'
 import { Link } from '../Link'
 import type { SessionUser } from '../session'
+import { CardTiles, type CardTile } from './CardTiles'
 import { Notice } from './Notice'
-
-type CardTile = Pick<Card, 'id' | 'box_id' | 'title' | 'written_by' | 'written_when' | 'tags' | 'thumb' | 'updated_at' | 'created_by'>
 
 export function BoxView({ boxId, user }: { boxId: string; user: SessionUser }) {
   const [box, setBox] = useState<Box | null | undefined>(undefined)
@@ -107,17 +106,7 @@ export function BoxView({ boxId, user }: { boxId: string; user: SessionUser }) {
             Start with the card everyone asks about. A phone photo is enough; you can type it up later.
           </Notice>
       ) : cards.length === 0 ? null : (
-        <ul className="card-grid">
-          {cards.map((c, i) => (
-            <li key={c.id} style={{ ['--tilt' as string]: `${((i * 37) % 7) - 3}deg` }}>
-              <Link to={`/box/${boxId}/card/${c.id}`} className="card-tile">
-                {c.thumb ? <img src={c.thumb} alt="" loading="lazy" /> : <div className="no-photo" aria-hidden>❦</div>}
-                <span className="card-title">{c.title}</span>
-                {(c.written_by || c.written_when) && <span className="card-by">{[c.written_by, c.written_when].filter(Boolean).join(', ')}</span>}
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <CardTiles cards={cards} to={id => `/box/${boxId}/card/${id}`} />
       )}
     </div>
   )

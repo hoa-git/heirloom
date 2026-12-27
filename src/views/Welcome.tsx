@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { backend, isNetworkError, OFFLINE_TEXT } from '../backend'
 import { refreshSession } from '../session'
+import { Link } from '../Link'
 
 export function Welcome({ joinCode }: { joinCode?: string }) {
   const [mode, setMode] = useState<'in' | 'up'>(joinCode ? 'up' : 'in')
@@ -42,6 +43,7 @@ export function Welcome({ joinCode }: { joinCode?: string }) {
           <li><span>2</span> Transcribe it next to the photo, together with the family.</li>
           <li><span>3</span> Share one card by link, or print the whole cookbook.</li>
         </ul>
+        <p className="welcome-demo"><Link to="/demo" className="btn">Look inside a sample box</Link> <span className="muted">No account needed.</span></p>
       </section>
       <div className="welcome-side">
         {/* drawn, not a scan: shows what a box holds without borrowing anyone's family card */}

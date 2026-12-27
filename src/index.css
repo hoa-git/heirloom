@@ -83,6 +83,7 @@ label > span .muted { font-weight: 400; }
 .steps-list { list-style: none; padding: 0; display: grid; gap: .7rem; margin-top: 1.5rem; }
 .steps-list li { display: flex; gap: .8rem; align-items: baseline; }
 .steps-list span { font: 1.6rem var(--hand); color: var(--accent); min-width: 1.2rem; }
+.welcome-demo { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; margin: 1.6rem 0 0; }
 .auth-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 1.6rem; display: grid; gap: .9rem; box-shadow: var(--shadow); }
 .welcome-side { display: grid; gap: 2.8rem; }
 .hero-card { position: relative; margin: 0 1rem 0 0; transform: rotate(-2deg); }
@@ -113,6 +114,7 @@ label > span .muted { font-weight: 400; }
 .member-chips { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 0; }
 .member-chips li { background: var(--card); border: 1px solid var(--line); border-radius: 99px; padding: .25rem .8rem; font-size: .9rem; }
 .invite p { margin: 0; }
+.box-head + .search { margin-top: 1.2rem; }
 .search input { font-size: 1.05rem; padding: .8rem 1rem; margin-bottom: 1.2rem; }
 
 .card-grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1.4rem; }

@@ -6,6 +6,7 @@ import { BoxView } from './views/BoxView'
 import { CardEditor } from './views/CardEditor'
 import { CardView } from './views/CardView'
 import { PrintBook } from './views/PrintBook'
+import { Demo } from './views/Demo'
 import { Shared } from './views/Shared'
 import { Join } from './views/Join'
 import { Shell } from './views/Shell'
@@ -31,7 +32,8 @@ function Routes() {
   const route = match(usePath())
   const user = useSession()
 
-  // A shared card is public: no sign-in needed.
+  // The sample box and a shared card are public: no sign-in needed.
+  if (route.name === 'demo') return <Demo page={route.page} />
   if (route.name === 'shared') return <Shared token={route.token} />
   if (user === undefined) return <div className="loading" aria-busy="true">Opening the box…</div>
   if (!user) return <Welcome joinCode={route.name === 'join' ? route.code : undefined} />

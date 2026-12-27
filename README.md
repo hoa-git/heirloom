@@ -5,7 +5,7 @@ photo, write down the story that goes with it, invite relatives to correct the c
 then print the family cookbook. Built on **AWS Amplify Gen 3** (managed Postgres, Better Auth sign-in, Data API,
 row level security), entered in the AWS *Amplify Your Ideas* competition, category **Personal expression**.
 
-Live app: https://heirloom.amplify.app · A shared card, no sign-in needed: [Pound Cake](https://heirloom.amplify.app/s/0fea76d0-54f3-44f0-8f0f-87d949a561c9)
+Live app: https://heirloom.amplify.app · Look inside a [sample box](https://heirloom.amplify.app/demo), no account needed · A card shared by link: [Pound Cake](https://heirloom.amplify.app/s/0fea76d0-54f3-44f0-8f0f-87d949a561c9)
 
 ## What it does
 
@@ -41,6 +41,8 @@ Amplify Hosting (spa_fallback for deep links)
 * **Tests run as real users through the Data API**, never as SQL (SQL bypasses RLS): `test/rls.test.mjs` (keeper,
   cousin, stranger, signed-out visitor) and `test/e2e.mjs` (the whole family flow in Chrome, desktop and phone sizes,
   plus the error states: a wrong or expired invite code, a link that was unshared, and going offline).
+* **The sample box at `/demo` is static.** `src/demo.ts` bundles the five cards from `demo/`, shown with the same
+  components a real box uses. `test/demo.mjs` fails if that page ever calls the backend.
 
 ## Run it locally
 
@@ -50,7 +52,8 @@ Needs Node 22.12+, Docker, and AWS CLI 2.44+ (it has `aws amplifygen3`). No AWS 
 npm install
 aws amplifygen3 local run        # Postgres + auth + Data API in Docker, applies migrations, starts Vite
 npm run test:rls                 # in a second terminal, with the stack running
-npm run test:e2e                 # needs Google Chrome installed
+npm run test:demo                # needs Google Chrome installed
+npm run test:e2e                 # the same
 ```
 
 Sign-up emails on the local stack land in Mailpit (`http://localhost:8025`).
@@ -79,10 +82,23 @@ Built with Claude Code using the **AWS Amplify skill from the Agent Toolkit for 
 and the row level security patterns this app follows. The app itself makes no AI calls: nothing about a family's
 recipes leaves its box.
 
+```
+$ aws agent-toolkit list-installed-skills
+{
+    "skills": [
+        {
+            "agent": "Claude Code",
+            "name": "aws-amplify",
+            "path": "~/.claude/skills/aws-amplify/SKILL.md"
+        }
+    ]
+}
+```
+
 ## Cost to run
 
-Measured on 2026-12-21, the day production went live: AWS bill $0.00 for the month, 0.00 BCU-hours used, production
-database 10 MB with the five demo cards (7.7 MiB on the preview backend after migrations and a full test run).
+Measured on 2026-12-26, five days after production went live: AWS bill $0.00 for the month, 0.60 BCU-hours used by
+preview and production together (hosted test runs included), production database 10 MB with the five demo cards.
 Amplify Gen 3 Basic plan is free (25 apps, 2 backends, 1 GB database and 100 BCU-hours per backend) and pauses
 instead of billing overage; the backend sleeps when idle. Photos live in Postgres at about 150 to 400 KB each, so a
 200-card box is roughly 60 MB.
